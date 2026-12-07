@@ -11,7 +11,6 @@ export const site = {
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Investigations", href: "/investigations" },
-  { label: "Methodology", href: "/investigations#methodology" },
   { label: "Master Lexicon", href: "/lexicon" },
   { label: "Research Insights", href: "/research-insights" },
 ];
