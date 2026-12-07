@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-mono: var(--font-jetbrains-mono);
+
+  /* Brand (client-specified): KOC blue for headers with white text, orange accent */
+  --color-brand: #292672;
+  --color-brand-deep: #1d1b55;
+  --color-accent: #d97706;
+
+  /* Core monochrome */
+  --color-ink: #0a0a0a;
+  --color-canvas: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-hover: #f3f4f6;
+  --color-eyebrow: #9ca3af;
+
+  /* Ink tints (derived from Ink, no new hues) */
+  --color-ink-70: rgba(10, 10, 10, 0.7);
+  --color-ink-55: rgba(10, 10, 10, 0.55);
+  --color-line: rgba(10, 10, 10, 0.08);
+  --color-line-strong: rgba(10, 10, 10, 0.14);
+
+  /* Semantic triads */
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-info-border: #bfdbfe;
+  --color-success: #15803d;
+  --color-success-bg: #dcfce7;
+  --color-success-border: #bbf7d0;
+  --color-warning: #d97706;
+  --color-warning-bg: #fef3c7;
+  --color-warning-border: #fde68a;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fee2e2;
+  --color-danger-border: #fecaca;
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --shadow-focus: 0 0 0 3px rgba(10, 10, 10, 0.06);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Interactive elements always show the hand cursor (Tailwind v4 preflight resets buttons to default). */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label:has(input[type="search"]),
+  input[type="checkbox"],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  input[type="search"] {
+    cursor: text;
+  }
+}
+
+/* Confirm dialog entrance */
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.confirm-dialog[open] {
+  animation: dialog-in 0.3s var(--ease-expo);
+}
+.confirm-dialog[open]::backdrop {
+  animation: backdrop-in 0.3s var(--ease-expo);
+}
+
+::selection {
+  background: var(--color-ink);
+  color: var(--color-canvas);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* Eyebrow label: JetBrains Mono, uppercase, 11px, 0.14em tracking */
+.eyebrow {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-eyebrow);
+}
+
+/* Entrance + scroll reveal */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 0.6s var(--ease-expo) both;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s var(--ease-expo), transform 0.6s var(--ease-expo);
+}
+.reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Article strip marquee (continuous, so linear) */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 60s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+  .confirm-dialog[open], .confirm-dialog[open]::backdrop { animation: none; }
+  html { scroll-behavior: auto; }
+  .rise { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
